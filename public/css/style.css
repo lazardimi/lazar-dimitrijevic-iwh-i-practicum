@@ -56,3 +56,59 @@ input[type="submit"] {
     padding: .375rem 1rem;
     margin-top: 10px;
 }
+.add-link,
+.back-link {
+    display: inline-block;
+    margin: 0 1rem 1rem;
+    color: #ff7a59;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link {
+    margin-top: 1.5rem;
+}
+
+table {
+    width: calc(100% - 2rem);
+    margin: 0 1rem;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid lightgrey;
+}
+
+th {
+    background-color: #f5f8fa;
+}
+
+form {
+    margin: 0 1rem;
+    max-width: 400px;
+}
+
+label {
+    display: block;
+    margin: 1rem 0 0.3rem;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid lightgrey;
+    border-radius: 5px;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    background-color: #ff7a59;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
