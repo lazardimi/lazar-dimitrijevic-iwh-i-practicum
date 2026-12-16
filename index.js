@@ -12,9 +12,22 @@ app.use(express.json());
 const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_TOKEN;
 const OBJECT_TYPE = process.env.CUSTOM_OBJECT_TYPE;
 
-// TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
+app.get('/', async (req, res) => {
+    const houseplants = `https://api.hubapi.com/crm/v3/objects/${OBJECT_TYPE}?properties=name,species,light_requirement`;
+    const headers = {
+        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
+        'Content-Type': 'application/json'
+    };
 
-// * Code for Route 1 goes here
+    try {
+        const resp = await axios.get(houseplants, { headers });
+        const data = resp.data.results;
+        res.render('homepage', { title: 'Houseplants | Integrating With HubSpot I Practicum', data });
+    } catch (error) {
+        console.error(error);
+        res.status(500).send('Could not load the houseplants.');
+    }
+});
 
 app.get('/update-cobj', (req, res) => {
     res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
