@@ -1,0 +1,17 @@
+doctype html
+html
+    head
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Add a Houseplant
+        form(action="/update-cobj" method="POST")
+            label(for="name") Name
+            input(type="text" id="name" name="name" required)
+            label(for="species") Species
+            input(type="text" id="species" name="species")
+            label(for="light_requirement") Light Requirement
+            input(type="text" id="light_requirement" name="light_requirement")
+            button(type="submit") Add Houseplant
+        a.back-link(href="/") Return to the homepage
